@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>現代看護の意図と変遷</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Warm Neutral (Stone) with Cyan Accent -->
+    <!-- Application Structure Plan: 
+        - 構造: 固定ヘッダー（ナビゲーション付き）と、リンク先となる主要セクション（「歴史的経緯」「現代の意図」）を持つ単一ページのSPA。
+        - 変更点: 各セクションに関連する「豆知識」ブロックを追加し、コンテンツの面白みを増しました。
+    -->
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+        }
+        /* タイムラインのアクティブスタイルを復元 */
+        .timeline-item.active button {
+            background-color: #0891b2; 
+            color: white;
+            font-weight: 600;
+        }
+        .timeline-item button {
+            transition: all 0.2s ease-in-out;
+        }
+        /* コンテンツブロックの切り替えスタイルを復元 */
+        .content-block {
+            display: none;
+        }
+        .content-block.active {
+            display: block;
+        }
+        /* 豆知識のスタイル */
+        .trivia-box {
+            background-color: #ecfdf5; /* Light mint/cyan background */
+            border-left: 4px solid #06b6d4; /* Cyan border */
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 w-full">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-cyan-700">
+                現代看護の探求
+            </div>
+            <div class="space-x-4">
+                <a href="#history" class="text-stone-600 hover:text-cyan-600 font-medium">歴史的経緯</a>
+                <a href="#intent" class="text-stone-600 hover:text-cyan-600 font-medium">現代の意図</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12 md:py-16">
+
+        <section id="top" class="text-center mb-16 md:mb-24">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 text-cyan-800">現代看護は「どーゆー意図で今の看護になった？」</h1>
+            <p class="text-lg md:text-xl text-stone-700 max-w-3xl mx-auto">
+                現代の看護は、単なる奉仕から、科学と倫理に基づく専門職へと進化してきました。このページでは、その「歴史的経緯」と「中核となる意図」をインタラクティブに探ります。
+            </p>
+        </section>
+
+        <section id="history" class="mb-16 md:mb-24 scroll-mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-cyan-800">1. 看護が専門職となるまでの歴史的経緯</h2>
+            
+            <p class="text-base text-stone-600 max-w-3xl mx-auto text-center mb-12">
+                看護が現在の専門的な形になるまでには、長い道のりがありました。下のタイムラインをクリックして、各時代の背景と発展をご覧ください。
+            </p>
+
+            <!-- タイムラインレイアウト -->
+            <div class="flex flex-col md:flex-row gap-8 md:gap-12">
+                <div id="timeline-nav" class="flex md:flex-col justify-center md:justify-start flex-wrap gap-2 md:w-1/4">
+                    <div class="timeline-item active">
+                        <button data-target="content-pre-modern" class="w-full text-left md:text-right px-4 py-2 rounded-lg bg-white shadow-sm hover:bg-stone-100 border border-transparent hover:border-cyan-600">
+                            前近代の看護
+                        </button>
+                    </div>
+                    <div class="timeline-item">
+                        <button data-target="content-nightingale" class="w-full text-left md:text-right px-4 py-2 rounded-lg bg-white shadow-sm hover:bg-stone-100 border border-transparent hover:border-cyan-600">
+                            ナイチンゲール
+                        </button>
+                    </div>
+                    <div class="timeline-item">
+                        <button data-target="content-japan" class="w-full text-left md:text-right px-4 py-2 rounded-lg bg-white shadow-sm hover:bg-stone-100 border border-transparent hover:border-cyan-600">
+                            日本における制度化
+                        </button>
+                    </div>
+                </div>
+
+                <div id="timeline-content" class="md:w-3/4 bg-white p-6 md:p-8 rounded-xl shadow-lg min-h-[300px]">
+                    
+                    <!-- コンテンツブロック (1-1. 前近代の看護) -->
+                    <div id="content-pre-modern" class="content-block active prose max-w-none prose-stone">
+                        <h3>1-1. 前近代の看護：奉仕から専門へ</h3>
+                        <p>近代以前、看護はヨーロッパでは主にキリスト教の慈善事業として、日本では仏教などの信仰に基づいた<strong>奉仕的な行為</strong>として行われていました。当時は、病院という施設は存在していましたが、そこで働く人々の多くは教育を受けておらず、看護は医療技術というよりは、最下層の女性たちが担う肉体的な世話と見なされていました。この時代の看護は、個人の善意や宗教心に依拠するものであり、専門的な知識や体系は確立されていませんでした。</p>
+                        
+                        <!-- 豆知識 1 -->
+                        <div class="trivia-box p-4 mt-6 rounded-lg text-cyan-800">
+                            <h4 class="font-bold text-lg mb-1">💡 豆知識：中世の看護</h4>
+                            <p class="text-base">中世ヨーロッパの看護は、しばしば修道院や宗教団体の女性たちが担っていました。彼女たちの活動は「魂の救済」と結びついており、この時代に初めて「組織的な」ケアの原型が生まれました。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- コンテンツブロック (1-2. ナイチンゲール) -->
+                    <div id="content-nightingale" class="content-block prose max-w-none prose-stone">
+                        <h3>1-2. ナイチンゲールによる近代看護の確立</h3>
+                        <p>19世紀半ば、クリミア戦争に従軍したフローレンス・ナイチンゲールが、この状況を一変させます。</p>
+                        <p>兵士の死因のほとんどが戦場の傷ではなく、病院の<strong>不衛生な環境</strong>にあることに気づいた彼女は、以下の2点を看護の核となる「意図」として確立しました。</p>
+                        <table class="w-full my-4">
+                            <thead class="bg-stone-100">
+                                <tr>
+                                    <th class="px-4 py-2 text-left">意図の核となる考え方</th>
+                                    <th class="px-4 py-2 text-left">具体的な行動</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="px-4 py-2 align-top"><strong>環境整備による回復力の最大化</strong></td>
+                                    <td class="px-4 py-2 align-top">清潔な空気、光、暖かさ、静けさ、適切な食事などを整えること。</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="px-4 py-2 align-top"><strong>専門職としての確立</strong></td>
+                                    <td class="px-4 py-2 align-top">科学的な知識に基づいた教育と訓練を看護師に施すこと。</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>彼女は看護を「患者が持つ自然な回復力を最大限に発揮できるように、最良の状態に整えること」と定義し、これが現在の看護の科学的・専門的基盤となりました。</p>
+                        
+                        <!-- 豆知識 2 -->
+                        <div class="trivia-box p-4 mt-6 rounded-lg text-cyan-800">
+                            <h4 class="font-bold text-lg mb-1">💡 豆知識：統計学者ナイチンゲール</h4>
+                            <p class="text-base">ナイチンゲールは、単なる実践家ではなく、熱心な統計学者でもありました。彼女は、クリミア戦争中に集めたデータを視覚化するために、「鶏のトサカ図（極座標図）」を発明し、衛生環境の改善が死亡率を劇的に下げることを統計的に証明しました。</p>
+                        </div>
+                    </div>
+
+                    <!-- コンテンツブロック (1-3. 日本における制度化) -->
+                    <div id="content-japan" class="content-block prose max-w-none prose-stone">
+                        <h3>1-3. 日本における制度化と役割の拡大</h3>
+                        <p>日本では、明治維新以降、<strong>富国強兵と産業化</strong>を背景に西洋医学が急速に導入されました。政府は国民の健康維持と軍事衛生の観点から、看護の標準化を急ぎ、ナイチンゲール式の教育が取り入れられました。</p>
+                        <ul class="list-disc list-inside space-y-4">
+                            <li><strong>1915年（大正4年）: 看護の公的定義</strong>
+                                <p class="mt-1">この時期、日本は近代国家として国際的な地位を確立しつつあり、軍事的な需要と公衆衛生の必要性から、国家が初めて「看護婦規則」を制定。これにより、看護が**公的な役割**として位置づけられ、教育制度の基礎が築かれました。</p>
+                            </li>
+                            <li><strong>1948年（昭和23年）: 専門職としての確立と公衆衛生の重視</strong>
+                                <p class="mt-1">第二次世界大戦終結後、連合国軍総司令部（GHQ）の指導の下、**公衆衛生の徹底と医療の民主化**が進められました。「保健婦助産婦看護婦法」が制定され、看護、助産、保健指導が連携した専門職として、国家資格のもとで教育が統合されました。これは戦後の国民の生活再建を支える重要な基盤となりました。</p>
+                            </li>
+                            <li><strong>現代の多様化（1990年代以降）: 高齢化社会への適応</strong>
+                                <p class="mt-1"><strong>急速な高齢化と医療の高度化</strong>に伴い、看護の場は病院から地域・在宅へと拡大しました。大学での教育・研究も本格化し、専門看護師・認定看護師といった高度な専門性を持つ看護職が誕生し、看護は知識基盤を持つ独立した専門職として確立しています。</p>
+                            </li>
+                        </ul>
+
+                        <!-- 豆知識 3 -->
+                        <div class="trivia-box p-4 mt-6 rounded-lg text-cyan-800">
+                            <h4 class="font-bold text-lg mb-1">💡 豆知識：ナース服の色の変遷</h4>
+                            <p class="text-base">昔のナース服は黒や紺色（修道女の服装の名残や、汚れが目立たないため）が主流でした。これが白くなったのは、ナイチンゲールの「清潔」という概念の普及と、**感染症対策**のためです。白い服は、清潔を保ちやすく、少しの汚れでもすぐに気づくことができるという意図があります。</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- タイムラインレイアウトの終了 -->
+        </section>
+
+        <section id="intent" class="scroll-mt-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-cyan-800">2. 現代看護の核となる意図</h2>
+            
+            <p class="text-base text-stone-600 max-w-3xl mx-auto text-center mb-12">
+                ナイチンゲール以降、医学の発展や社会の変化を経て、看護の意図はさらに多角的かつ専門的になりました。現代の看護が目指すのは、以下の4点にわたるホリスティック（全体的）な支援です。
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-12">
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-cyan-500">
+                    <h3 class="text-xl font-bold mb-2 text-cyan-700">1. 健康の保持・増進</h3>
+                    <p class="text-stone-700">健康な状態を維持し、より良い生活を送れるように支援する。</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-cyan-500">
+                    <h3 class="text-xl font-bold mb-2 text-cyan-700">2. 疾病の予防</h3>
+                    <p class="text-stone-700">生活習慣の見直しなどを促し、病気の発生を防ぐ。</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-cyan-500">
+                    <h3 class="text-xl font-bold mb-2 text-cyan-700">3. 健康の回復</h3>
+                    <p class="text-stone-700">治療過程だけでなく、その後の社会復帰や生活の質の向上を促す。</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-cyan-500">
+                    <h3 class="text-xl font-bold mb-2 text-cyan-700">4. 苦痛の緩和</h3>
+                    <p class="text-stone-700">身体的な痛みだけでなく、精神的、社会的、スピリチュアルな苦痛を和らげる。</p>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold text-center mb-6 text-cyan-800">最も重要な意図：その人らしさの尊重</h3>
+            
+            <div class="bg-white p-8 md:p-10 rounded-xl shadow-2xl max-w-4xl mx-auto border-l-8 border-cyan-600">
+                <p class="text-lg md:text-xl font-medium text-stone-800 leading-relaxed">
+                    上記の具体的な目的すべてを貫く最も根底にある意図は、<strong>「人としての尊厳と権利を尊重し、その人が生涯を通じて、その人らしく生を全うすることができるように支援すること」</strong>です。
+                </p>
+                <p class="text-base text-stone-700 mt-4">
+                    これは、患者さん一人ひとりの価値観、背景、思想を尊重し、彼らが自ら意思決定できるように支援することを意味します。看護師は、医師の指示を補助するだけでなく、患者さんの生活全体を見つめ、彼らが望む人生を実現するための伴走者としての役割を担っているのです。
+                </p>
+
+                <!-- 豆知識 4 -->
+                <div class="trivia-box p-4 mt-6 rounded-lg text-cyan-800">
+                    <h4 class="font-bold text-lg mb-1">💡 豆知識：現代看護師の「観察力」</h4>
+                    <p class="text-base">現代の看護師は、患者さんの異変をいち早く察知する「観察力」が、医学的知識と並んで最も重要だとされています。これは、患者さんの訴えや検査結果だけでなく、「いつもと違う」わずかな表情や動作の変化から、重篤な状態への進行を予測する能力であり、ナイチンゲールが重視した環境と患者の変化を把握する姿勢の現代版と言えます。</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-800 text-stone-300 mt-24 py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 現代看護の探求. レポート分析アプリ</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // タイムラインのインタラクションJSを復元
+            const timelineNav = document.getElementById('timeline-nav');
+            const contentBlocks = document.querySelectorAll('#timeline-content .content-block');
+            const timelineItems = document.querySelectorAll('#timeline-nav .timeline-item');
+
+            if (timelineNav) {
+                timelineNav.addEventListener('click', function(e) {
+                    const button = e.target.closest('button');
+                    if (!button) return;
+
+                    const targetId = button.getAttribute('data-target');
+                    if (!targetId) return;
+
+                    // すべてのコンテンツを非表示、すべてのアクティブスタイルを解除
+                    contentBlocks.forEach(block => {
+                        block.classList.remove('active');
+                    });
+                    timelineItems.forEach(item => {
+                        item.classList.remove('active');
+                    });
+
+                    // ターゲットのコンテンツとボタンをアクティブ化
+                    const targetContent = document.getElementById(targetId);
+                    if (targetContent) {
+                        targetContent.classList.add('active');
+                    }
+                    
+                    button.closest('.timeline-item').classList.add('active');
+                });
+            }
+            
+            // スムーズスクロールのロジックは保持
+            const navLinks = document.querySelectorAll('header a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
